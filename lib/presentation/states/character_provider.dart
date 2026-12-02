@@ -40,7 +40,7 @@ class CharacterProvider extends ChangeNotifier {
       notifyListeners();
 
       var result = await repository.getList(
-        search: search,
+        search: listState.search,
         pages: (listState.page ?? 1) + (loadMore ? 1 : 0),
       );
 
