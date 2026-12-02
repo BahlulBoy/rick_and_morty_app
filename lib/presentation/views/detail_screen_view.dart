@@ -60,7 +60,7 @@ class _DetailScreenViewState extends State<DetailScreenView> {
                   onPressed: () {
                     SharePlus.instance.share(ShareParams(
                       title: "${character.name}",
-                      text: "I want to share a character from the Rick and Morty series!\n\nName: ${character.name}\nStatus: ${character.status}\nSpecies: ${character.species}\nGender: ${character.gender}\nOrigin: ${character.origin?.name}\n\nShare your character to from this series that you know",
+                      text: "I want to share a character from the Rick and Morty series!\n\nName: ${character.name}\nStatus: ${character.status}\nSpecies: ${character.species}\nGender: ${character.gender}\nOrigin: ${character.origin?.name}\n\nDo you have a favorite character from the series? Share yours too!",
 
                     ));
                   },
@@ -94,7 +94,11 @@ class _DetailScreenViewState extends State<DetailScreenView> {
                     CharacterEntity? data = value.detailState.data;
 
                     if (data == null) {
-                      return SizedBox.shrink();
+                      return ErrorPlaceholderWidget(
+                        onClickButton: () {
+                          context.read<CharacterProvider>().fetchDetailCharacter(id: widget.id);
+                        },
+                      );
                     }
 
                     return Column(
